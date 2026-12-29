@@ -1,0 +1,28 @@
+[Unit]
+Description=Instagram DM to Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=igbot
+WorkingDirectory=/opt/instagram_dm_bot
+ExecStart=/opt/instagram_dm_bot/venv/bin/python main.py
+Restart=always
+RestartSec=15
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/instagram_dm_bot /var/log/instagram_dm_bot /tmp/igbot_media
+
+EnvironmentFile=/opt/instagram_dm_bot/.env
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=instagram-dm-bot
+
+[Install]
+WantedBy=multi-user.target
